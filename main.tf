@@ -75,6 +75,16 @@ resource "azurerm_api_management_backend" "api_management_backends" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "tls" {
     for_each = each.value.tls != null ? [each.value.tls] : []
     content {

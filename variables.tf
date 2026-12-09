@@ -43,6 +43,11 @@ Optional:
         - server_x509_name (optional, block):
             - issuer_certificate_thumbprint (required)
             - name (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
     - tls (block):
         - validate_certificate_chain (optional)
         - validate_certificate_name (optional)
@@ -96,6 +101,12 @@ EOT
         issuer_certificate_thumbprint = string
         name                          = string
       })))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
     tls = optional(object({
       validate_certificate_chain = optional(bool)
