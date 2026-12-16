@@ -271,7 +271,7 @@ EOT
         contains(["http", "soap"], v.protocol)
       )
     ])
-    error_message = "must be one of: http, soap"
+    error_message = "must be one of: \"http\", \"soap\""
   }
   validation {
     condition = alltrue([
